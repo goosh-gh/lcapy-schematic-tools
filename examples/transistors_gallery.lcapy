@@ -1,0 +1,32 @@
+# トランジスタ類の見本。ノードの順: BJT は Q 名 C B E、MOSFET は M 名 D G S、JFET は J 名 D G S
+# 向きは right で、ベース(ゲート)が左の標準の向きになる(down だと横倒しになる)
+# right で描くと、npn は C が上・E が下、pnp は E が上・C が下、nfet は D が上・S が下、pfet は S が上・D が下
+# (pmos は矢印なしで D が上。pfet と上下が逆なので注意)。
+# 部品ごとに高さが違うので、上下の線とは短い縦の配線(長さ指定なし=伸び縮みする)でつなぐ。
+# この見本では上側の端子を上の線へ、下側の端子を下の線へつないでいる(pnp は E、pfet は S を上の線へ)。左の端子は B/G。
+# MOSFET の kind: nmos/pmos(矢印なし)、nfet/pfet(矢印付き)など
+W u1 u2 ; right=2.5
+W u2 u3 ; right=2.5
+W u3 u4 ; right=2.5
+W u4 u5 ; right=1
+Q1 t1 b1 e1 npn ; right, l=npn
+W b1 i1 ; left=0.8, input, l=B
+Qpnp2 e2 b2 t2 pnp ; right, l=pnp
+W b2 i2 ; left=0.8, input, l=B
+M3 t3 g3 s3 ; right, kind=nfet, l=nfet
+W g3 i3 ; left=0.8, input, l=G
+M4 s4 g4 t4 ; right, kind=pfet, l=pfet
+W g4 i4 ; left=0.8, input, l=G
+W v1 v2 ; right=2.5
+W v2 v3 ; right=2.5
+W v3 v4 ; right=2.5
+W v4 v5 ; right=1
+W u1 t1 ; down
+W u2 t2 ; down
+W u3 t3 ; down
+W u4 t4 ; down
+W e1 v1 ; down
+W e2 v2 ; down
+W s3 v3 ; down
+W s4 v4 ; down
+; draw_nodes=connections, label_nodes=none, label_ids=false, options=line width=0.8pt

@@ -1,0 +1,18 @@
+# 音刺激トリガー回路(左ch のみ)— Keynote 図からの書き起こし
+# 右 ch(ring→GP28/ADC2)も同一定数。sleeve は AGND(Pico 33 番)。
+# 1k と 0.47uF の間の黒丸(ノード 1/2)は現在どこにも接続なし(将来の接続候補)
+Vtip tip 0_1 ; down, l=tip
+R1 tip 1 1e3 ; right, l={1 k$\Omega$}
+W1 1 2 ; right
+C1 3 2 0.47e-6 ; left, kind=electrolytic, l={0.47 $\mu$F}
+R2 4 3 10e3 ; down, l={10 k$\Omega$}
+R3 3 5 10e3 ; down, l={10 k$\Omega$}
+W2 3 6 ; right
+C2 6 7 10e-9 ; down, l={10 nF}
+W3 6 adc ; right=1.5
+W4 4 vcc ; right=2.5
+W5 0_1 0 ; right
+W6 0 5 ; right
+W7 5 7 ; right
+W8 7 gnd ; right=1.5
+; draw_nodes=connections, label_nodes=alpha, label_ids=false

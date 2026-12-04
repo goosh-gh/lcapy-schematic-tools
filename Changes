@@ -1,0 +1,14 @@
+Revision history for lcapy-schematic-tools
+
+0.1.0  2026-12-05
+    - First public release.
+    - bin/lcapy_live_preview.pl: redraws a .lcapy file to PDF/PNG with schtex on
+      every save; prints LaTeX error lines on failure.
+    - bin/lcapy_to_keynote_svg.sh: .lcapy -> PDF -> SVG -> Keynote-ready SVG;
+      --labels writes the label list.
+    - bin/svg_for_keynote.pl: recolouring, glyph references to paths, clipPath removal.
+    - bin/lcapy_preprocess.pl: #draw: / #sim: lines, default drawing options.
+    - bin/lcapy_label_list.pl: text labels ordered left to right.
+    - bin/setup_lcapy_venv.sh: Lcapy and lcapy-gui in a MacPorts python3.12 venv.
+    - examples/: five example circuits.
+    - Every script prints its version with --version.

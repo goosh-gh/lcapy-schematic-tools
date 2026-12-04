@@ -1,0 +1,47 @@
+# 前処置用綿棒ホルダ:ひずみゲージ・フルブリッジ+計装アンプ LT1167(DIP-8 のピン配置で描く版)
+# 左列: Gauge X1 / X2(BF350-3AA, 350 Ω)、中点 A → 3 番 +IN
+# 右列: 500 Ω 半固定抵抗 ×2(ゲージ実測値に合わせて調整。値 350 は調整後の想定値)、中点 B → 2 番 −IN(A の線は右列の縦線と交差するが非接続)
+# 1 つのファイルで描画と解析の両方に使う(lcapy_preprocess.pl で作り分ける):
+#   #draw: の行 = 描画だけ(ピン番号付きのチップ U1。chip4141、左 4 本 = 1〜4 番、右 4 本 = 8〜5 番)
+#   #sim:  の行 = 解析だけ(LT1167 を inamp で表したもの、電源、接地記号のノードを 0 につなぐ配線)
+#   LT1167 のゲイン 1 + 49.4 kΩ/RG を、inamp の Rf = 24.7 kΩ(1 + 2Rf/RG)で表す。内部オペアンプの利得 Ad は 1e6
+# 可変抵抗は up, mirror で描く(矢印が右上向きになる。down だと右下向き)。
+# 文字は Helvetica(phv)・\large。µ は \textmu(Helvetica の字形)、Ω は $\Omega$(Helvetica に Ω がないため数式用の字形)。
+# 値のラベルは Lcapy が数式扱いにするので \text{...} で囲む(\textmu は数式の中では使えない)。
+# 外部とのつなぎは矢印付きの配線+ラベル(端子の枠に入りきらない長いラベル用)。
+W t0 t1 ; right=1.5
+W t1 t2 ; right=2.75
+W t2 v5 ; up=0.5, endarrow=tri, l=5V
+C1 t0 c1 10e-6 ; down, kind=electrolytic, l_={\text{10 \textmu F}}
+W c1 g1 ; down=0.3, ground
+Rx1 t1 A 350 ; down, l={Gauge X1}, a={BF350-3AA}
+Rx2 A b1 350 ; down, l={Gauge X2}, a={BF350-3AA}
+W t2 t2a ; down=0.5
+R1 B t2a 350 ; up, variable, mirror, l^={\text{500 $\Omega$}}
+W B Bm ; down=1
+R2 b2 Bm 350 ; up, variable, mirror, l^={\text{500 $\Omega$}}
+W b1 b2 ; right=2.75
+W b2 g2 ; down=0.3, ground
+#draw: U1 chip4141 ; right=2.5, l=LT1167, pinlabels={l1=1 RG,l2=2 -IN,l3=3 +IN,l4=4 V-,r1=8 RG,r2=7 V+,r3=6 Out,r4=5 Ref}
+W B U1.l2 ; right=2
+W A U1.l3 ; right
+W U1.l4 v1 ; left=0.5
+W v1 g3 ; down=0.3, ground
+W vp U1.r2 ; left=2, endarrow=tri, l_=5V
+W U1.r3 adc ; right=2, endarrow=tri, l^={Pico ADC}
+W ref U1.r4 ; left=2, endarrow=tri, l_={2.5 V}
+W U1.l1 k1 ; left=0.5
+W k1 k2 ; up=1
+Rg k2 k3 165 ; right=3.5, l={\text{165 $\Omega$}}
+W k3 k4 ; down=1
+W k4 U1.r1 ; left=0.5
+; draw_nodes=connections, label_nodes=none, label_ids=false
+; font=\fontfamily{phv}\selectfont\large
+# --- 解析専用 ---
+#sim: E1 U1.r3 U1.r4 inamp U1.l3 U1.l2 U1.l1 U1.r1 1e6 0 24.7e3
+#sim: Vs t2 0 5
+#sim: Vref ref 0 2.5
+#sim: W g1 0
+#sim: W g2 0
+#sim: W g3 0
+#sim: Vsp vp 0 5

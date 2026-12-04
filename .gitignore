@@ -1,0 +1,14 @@
+# 受け渡し用の置き場(リポジトリには入れない)
+download/
+
+# files generated from examples/*.lcapy by the scripts
+examples/*.pdf
+examples/*.png
+examples/*.tex
+*_keynote.svg
+*_labels.txt
+*_sim.lcapy
+# LaTeX leftovers
+*.aux
+*.log
+.DS_Store

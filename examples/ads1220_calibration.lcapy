@@ -1,0 +1,28 @@
+# 前処置用綿棒ホルダ:ADS1220 によるひずみゲージ・ブリッジ
+# 1 断面 4 枚のゲージ。X(0°/180°)と Y(90°/270°)を別チャンネルで測る
+# 左:G0/G180 の半ブリッジ(中点 P)
+# 中:G90/G270 の半ブリッジ(中点 N)
+# 右:固定抵抗の比較基準(中点 R)
+# X = AIN0 − AIN1 = P − R、Y = AIN2 − AIN3 = N − R
+V1 1 0 3.3; down, l=3V3
+W 1 2; right
+W 2 3; right=2.5
+W 3 4; right=2.5
+W 4 8; right=3.5
+Rg0 2 P 350; down, l=G0
+Rg180 P 5 350; down, l=G180
+Rg90 3 N 350; down, l=G90
+Rg270 N 6 350; down, l=G270
+Rr1 4 R 350; down, l=$R_1$
+Rr2 R 7 350; down, l=$R_2$
+C1 8 9 100e-9; down, l^={0.1 $\mu$F}
+W 0 5; right
+W 5 6; right=2.5
+W 6 7; right=2.5
+W 7 9; right=3.5
+W P AIN0 ; right=1, endarrow=tri, l^=AIN0
+W N AIN2 ; right=1, endarrow=tri, l^=AIN2
+W R AIN13 ; right=1, endarrow=tri, l^={AIN1/AIN3}
+W 8 REFP ; right=1, endarrow=tri, l^=REFP0
+W 9 REFN ; right=1, endarrow=tri, l^=REFN0
+; draw_nodes=connections, label_nodes=none, label_ids=false
